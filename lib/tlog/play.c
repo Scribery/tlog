@@ -765,7 +765,7 @@ tlog_play_run_read_input(struct tlog_errs **perrs, bool *pquit)
         STATE_NUM
     } state = STATE_BASE;
     /* Position in mouse report sequence */
-    size_t mouse_seq_pos;
+    size_t mouse_seq_pos = 0;
 
     while (!quit) {
         rc = read(STDIN_FILENO, &c, sizeof(c));
