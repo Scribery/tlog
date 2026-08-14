@@ -247,7 +247,7 @@ tlog_json_msg_read(struct tlog_json_msg *msg, struct tlog_pkt *pkt,
     const char                 *timing_ptr;
     size_t                      io_len = 0;
     bool                        io_full = false;
-    bool                        pkt_output;
+    bool                        pkt_output = false;
 
     assert(tlog_json_msg_is_valid(msg));
     assert(!tlog_json_msg_is_void(msg));
