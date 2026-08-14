@@ -966,6 +966,8 @@ tlog_rec_transfer(struct tlog_errs    **perrs,
                 tlog_errs_pushs(perrs, "Failed reading terminal data");
                 return_grc = grc;
             }
+        } else if (tlog_pkt_is_void(&pkt)) {
+            break;
         } else if (tlog_pkt_is_eof(&pkt)) {
             tlog_sink_io_close(tty_sink, pkt.data.io.output);
             /* Continue if only input was closed */
