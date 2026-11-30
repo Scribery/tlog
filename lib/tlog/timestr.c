@@ -47,7 +47,7 @@ bool
 tlog_timestr_parser_feed(struct tlog_timestr_parser *parser, char c)
 {
     long digit;
-    long comp;
+    long long comp;
 
     assert(tlog_timestr_parser_is_valid(parser));
 
@@ -103,7 +103,7 @@ tlog_timestr_parser_yield(const struct tlog_timestr_parser *parser,
     struct timespec ts = TLOG_TIMESPEC_ZERO;
     size_t i;
     long mul;
-    long comp;
+    long long comp;
 
     assert(tlog_timestr_parser_is_valid(parser));
     assert(pts != NULL);
