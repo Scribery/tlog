@@ -284,7 +284,7 @@ tlog_timespec_cmp(const struct timespec *a, const struct timespec *b)
 }
 
 /** Timespec printf-style format string */
-#define TLOG_TIMESPEC_FMT "%s%ld.%09ld"
+#define TLOG_TIMESPEC_FMT "%s%lld.%09ld"
 
 /**
  * Extract the sign string argument for printf-style format, required for
@@ -308,7 +308,7 @@ tlog_timespec_arg_sign(const struct timespec *ts)
  *
  * @return The seconds argument.
  */
-static inline long
+static inline long long
 tlog_timespec_arg_sec(const struct timespec *ts)
 {
     assert(tlog_timespec_is_valid(ts));
