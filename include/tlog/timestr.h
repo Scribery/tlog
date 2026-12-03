@@ -34,7 +34,7 @@
 /** The timestamp string parser state */
 struct tlog_timestr_parser {
     /** List of timestamp components being received */
-    long        comp_list[3];
+    long long   comp_list[3];
     /** Number of timestamp components received so far */
     size_t      comp_num;
     /** True if received a decimal point */
