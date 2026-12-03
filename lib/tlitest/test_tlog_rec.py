@@ -36,6 +36,17 @@ class TestTlogRec:
         check_recording(shell, self.user1, logfile)
         shell.close()
 
+    def test_record_input_eof(self):
+        """
+        Check tlog-rec preserves output when EOF is received with input
+        logging is enabled.
+        """
+        logfile = mklogfile(self.tempdir)
+        shell_cmd = 'tlog-rec -o {} --log-input=true /bin/sh -c "echo hello world" < /dev/null'.format(logfile)
+        child = pexpect.spawn('/bin/bash', ['-c', shell_cmd])
+        child.expect(pexpect.EOF)
+        check_outfile('hello world', logfile)
+
     @pytest.mark.tier1
     def test_record_command_to_journal(self):
         """
